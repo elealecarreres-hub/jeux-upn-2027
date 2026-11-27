@@ -1,0 +1,271 @@
+/* --- RESET & VARIABLES (CHARTE OFFICIELLE JEUX DE L'UPN) --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #4B308E;      /* Violet officiel de l'affiche */
+    --primary-dark: #362169; /* Violet plus foncé au survol */
+    --secondary: #6C4AB6;    /* Violet clair lumineux */
+    --pastel-green: #DCEBD2; /* Vert pastel des silhouettes de l'affiche */
+    --accent: #82B366;       /* Vert plus soutenu pour les accents */
+    --dark: #1E1B29;         /* Noir violacé profond */
+    --light: #F5F7F4;        /* Fond blanc cassé très légèrement teinté vert */
+    --white: #FFFFFF;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.7;
+    color: var(--dark);
+    background-color: var(--light);
+}
+
+/* --- HEADER & NAVIGATION --- */
+header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(75, 48, 142, 0.25);
+    border-bottom: 4px solid var(--pastel-green);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 2rem;
+}
+
+header h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--white);
+    text-transform: uppercase;
+}
+
+header h1 span {
+    background-color: var(--pastel-green);
+    color: var(--primary);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 4px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+nav a:hover, nav a.active {
+    color: var(--primary);
+    background-color: var(--pastel-green);
+}
+
+/* --- MAIN CONTENT LAYOUT --- */
+main {
+    max-width: 1000px;
+    margin: 3rem auto;
+    background: var(--white);
+    padding: 3rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(75, 48, 142, 0.08);
+    border-top: 6px solid var(--primary);
+}
+
+h2 {
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    font-size: 2.2rem;
+    font-weight: 800;
+    position: relative;
+    padding-bottom: 0.6rem;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 90px;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 3px;
+}
+
+h3 {
+    color: var(--primary);
+    background-color: var(--pastel-green);
+    display: inline-block;
+    padding: 0.3rem 0.9rem;
+    border-radius: 6px;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+}
+
+p, ul {
+    margin-bottom: 1.2rem;
+    color: #374151;
+}
+
+ul {
+    padding-left: 1.5rem;
+}
+
+li {
+    margin-bottom: 0.5rem;
+}
+
+/* --- HERO SECTION (ACCUEIL) --- */
+.hero {
+    text-align: center;
+    padding: 4rem 1.5rem;
+    background: radial-gradient(circle at top right, var(--pastel-green) 0%, var(--white) 45%);
+}
+
+.hero h2 {
+    border: none;
+    font-size: 2.8rem;
+    color: var(--primary);
+}
+
+.hero h2::after {
+    display: none;
+}
+
+.hero p {
+    font-size: 1.25rem;
+    max-width: 750px;
+    margin: 1.5rem auto 2.5rem auto;
+    color: #4B5563;
+}
+
+.btn-cta {
+    display: inline-block;
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 1.1rem 2.6rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.15rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(75, 48, 142, 0.35);
+    border: 2px solid var(--primary);
+}
+
+.btn-cta:hover {
+    background-color: var(--pastel-green);
+    color: var(--primary);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(75, 48, 142, 0.45);
+}
+
+.hero-img, .sport-img {
+    max-width: 100% !important; /* Ne dépasse jamais du cadre */
+    width: 350px !important;     /* Taille idéale et contrôlée */
+    height: auto !important;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 1.5rem auto;
+    box-shadow: 0 4px 12px rgba(75, 48, 142, 0.15);
+    display: block;
+}
+
+/* --- TABLES --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+    font-size: 0.95rem;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px #E2E8F0;
+}
+
+th, td {
+    padding: 14px 16px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--primary);
+    color: var(--white);
+    font-weight: 600;
+}
+
+tr:nth-child(even) {
+    background-color: #F4F8F2;
+}
+
+tr:hover {
+    background-color: var(--pastel-green);
+}
+
+/* --- FOOTER --- */
+footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: var(--primary-dark);
+    color: var(--white);
+    margin-top: 4rem;
+    font-size: 0.9rem;
+    border-top: 4px solid var(--pastel-green);
+}
+
+/* --- RESPONSIVE DESIGN (MOBILE) --- */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 0.6rem;
+    }
+
+    main {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+
+    .hero h2 {
+        font-size: 2rem;
+    }
+}
+
+/* Légendes sous les photos de l'événement */
+.photo-legende {
+    margin: 20px auto;
+    text-align: center;
+}
+
+.photo-legende figcaption {
+    font-style: italic;
+    font-size: 0.88rem;
+    color: #555555;
+    margin-top: 8px;
+}
